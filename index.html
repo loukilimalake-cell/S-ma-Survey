@@ -1,507 +1,556 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SŌMA — Interest Survey</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --gold: #c9a96e;
-    --gold-light: #e8d5b0;
-    --navy: #0e1628;
-    --navy-mid: #1a2540;
-    --cream: #f5f0e8;
-    --text: #2a2a2a;
-    --muted: #888;
-  }
-  body { background: var(--cream); font-family: 'Jost', sans-serif; color: var(--text); min-height: 100vh; }
-
-  header {
-    background: var(--navy);
-    padding: 52px 32px 40px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.18) 0%, transparent 70%);
-  }
-  .logo { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; letter-spacing: 0.35em; color: var(--gold); position: relative; }
-  .tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: var(--gold-light); letter-spacing: 0.1em; margin-top: 8px; opacity: 0.8; position: relative; }
-  .divider { width: 60px; height: 1px; background: var(--gold); margin: 20px auto 0; opacity: 0.5; position: relative; }
-
-  /* ABOUT SECTION */
-  .about-section {
-    background: var(--navy-mid);
-    padding: 48px 32px;
-  }
-  .about-inner { max-width: 760px; margin: 0 auto; }
-  .about-inner h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    font-weight: 300;
-    color: var(--gold);
-    letter-spacing: 0.08em;
-    margin-bottom: 16px;
-  }
-  .about-inner p {
-    color: #c8c0b4;
-    font-size: 0.92rem;
-    line-height: 1.85;
-    font-weight: 300;
-    margin-bottom: 16px;
-  }
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    margin: 28px 0;
-  }
-  .pillar-card {
-    background: rgba(201,169,110,0.08);
-    border: 1px solid rgba(201,169,110,0.25);
-    border-radius: 4px;
-    padding: 14px 10px;
-    text-align: center;
-  }
-  .pillar-card .icon { font-size: 1.4rem; display: block; margin-bottom: 6px; }
-  .pillar-card .name { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-  .pillar-card .desc { font-size: 0.72rem; color: #a09890; margin-top: 4px; line-height: 1.4; }
-
-  /* PLANS */
-  .plans-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-top: 28px;
-  }
-  .plan-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(201,169,110,0.2);
-    border-radius: 4px;
-    padding: 20px 16px;
-  }
-  .plan-card.featured { border-color: var(--gold); background: rgba(201,169,110,0.07); }
-  .plan-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 10px; }
-  .plan-features { list-style: none; padding: 0; }
-  .plan-features li { font-size: 0.78rem; color: #b0a898; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); line-height: 1.4; }
-  .plan-features li:last-child { border-bottom: none; }
-  .plan-features li::before { content: '— '; color: var(--gold); opacity: 0.6; }
-
-  /* FORM */
-  .intro { max-width: 600px; margin: 48px auto 0; padding: 0 24px; text-align: center; }
-  .intro p { font-size: 0.95rem; line-height: 1.8; color: #555; font-weight: 300; }
-  .intro strong { color: var(--navy); font-weight: 500; }
-
-  form { max-width: 640px; margin: 48px auto 80px; padding: 0 24px; }
-
-  .section-label { font-family: 'Cormorant Garamond', serif; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-  .question-block { margin-bottom: 40px; animation: fadeUp 0.5s ease both; }
-
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  .question-block:nth-child(1)  { animation-delay: 0.05s; }
-  .question-block:nth-child(2)  { animation-delay: 0.10s; }
-  .question-block:nth-child(3)  { animation-delay: 0.15s; }
-  .question-block:nth-child(4)  { animation-delay: 0.20s; }
-  .question-block:nth-child(5)  { animation-delay: 0.25s; }
-  .question-block:nth-child(6)  { animation-delay: 0.30s; }
-  .question-block:nth-child(7)  { animation-delay: 0.35s; }
-  .question-block:nth-child(8)  { animation-delay: 0.40s; }
-  .question-block:nth-child(9)  { animation-delay: 0.45s; }
-  .question-block:nth-child(10) { animation-delay: 0.50s; }
-  .question-block:nth-child(11) { animation-delay: 0.55s; }
-  .question-block:nth-child(12) { animation-delay: 0.60s; }
-
-  label.q-label { display: block; font-size: 1rem; font-weight: 400; color: var(--navy); margin-bottom: 12px; line-height: 1.5; }
-  label.q-label span.req { color: var(--gold); margin-left: 3px; }
-
-  .options { display: flex; flex-direction: column; gap: 10px; }
-  .option {
-    display: flex; align-items: center; gap: 12px; cursor: pointer;
-    padding: 12px 16px; border: 1px solid #ddd; border-radius: 4px;
-    background: #fff; transition: border-color 0.2s, background 0.2s;
-    font-size: 0.92rem; color: #333;
-  }
-  .option:hover { border-color: var(--gold); background: #fffdf8; }
-  .option input { accent-color: var(--gold); width: 16px; height: 16px; flex-shrink: 0; }
-  .option.selected { border-color: var(--gold); background: #fdf8ef; }
-
-  .scale-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .scale-btn {
-    width: 44px; height: 44px; border: 1px solid #ddd; background: #fff;
-    border-radius: 4px; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
-    font-family: 'Jost', sans-serif; color: #555;
-  }
-  .scale-btn:hover, .scale-btn.active { border-color: var(--gold); background: var(--gold); color: #fff; }
-  .scale-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
-
-  textarea, input[type="text"], input[type="email"], select {
-    width: 100%; border: 1px solid #ddd; border-radius: 4px;
-    padding: 12px 14px; font-family: 'Jost', sans-serif; font-size: 0.92rem;
-    color: var(--text); background: #fff; resize: vertical; transition: border-color 0.2s; outline: none;
-  }
-  textarea:focus, input[type="text"]:focus, input[type="email"]:focus, select:focus { border-color: var(--gold); }
-  textarea { min-height: 90px; }
-
-  .grid-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-  .note-box {
-    background: var(--navy); color: var(--gold-light); font-size: 0.8rem;
-    padding: 14px 18px; border-radius: 4px; line-height: 1.7;
-    margin-bottom: 48px; font-weight: 300; letter-spacing: 0.02em;
-  }
-
-  .submit-wrap { text-align: center; margin-top: 56px; }
-  button[type="submit"] {
-    background: var(--navy); color: var(--gold-light); border: 1px solid var(--gold);
-    padding: 16px 56px; font-family: 'Jost', sans-serif; font-size: 0.85rem;
-    letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
-    border-radius: 2px; transition: background 0.2s, color 0.2s;
-  }
-  button[type="submit"]:hover { background: var(--gold); color: var(--navy); }
-
-  hr.sep { border: none; border-top: 1px solid #e0d8cc; margin: 0 0 40px; }
-
-  #thank-you { display: none; text-align: center; padding: 80px 24px; animation: fadeUp 0.6s ease; }
-  #thank-you h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; color: var(--navy); margin-bottom: 12px; }
-  #thank-you p { font-size: 0.95rem; color: #666; font-weight: 300; }
-
-  @media (max-width: 600px) {
-    .pillars-grid { grid-template-columns: repeat(3, 1fr); }
-    .plans-grid { grid-template-columns: 1fr; }
-    .grid-options { grid-template-columns: 1fr; }
-    .logo { font-size: 2.2rem; }
-  }
-</style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Nomi ♡ Calorie Tracker</title>
+<link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
-<header>
-  <div class="logo">SŌMA</div>
-  <div class="tagline">Your aesthetic identity, curated by AI</div>
-  <div class="divider"></div>
-</header>
+<!-- ══ SETUP ══════════════════════════════════════════ -->
+<div id="view-setup" class="view">
+  <div class="setup-card">
+    <div class="setup-logo">nomi ♡</div>
+    <div class="setup-tagline">your cozy calorie companion</div>
 
-<!-- ABOUT SOMA -->
-<div class="about-section">
-  <div class="about-inner">
-    <h2>What is SŌMA?</h2>
-    <p>SŌMA is an AI-powered aesthetic lifestyle subscription built inside Pinterest. It takes the inspiration you've already saved — outfits, interiors, recipes, moods — and transforms it into a structured, personalized lifestyle system delivered to you every week.</p>
-    <p>At the heart of SŌMA is your <strong style="color:var(--gold-light);">Aesthetic Profile</strong>: a dynamic, ever-learning map of your taste, built from your Pinterest boards and refined over time. Every Monday, SŌMA delivers a personalized drop across five lifestyle pillars.</p>
-
-    <div class="pillars-grid">
-      <div class="pillar-card">
-        <span class="icon">👗</span>
-        <span class="name">Style</span>
-        <span class="desc">Outfit formulas aligned to your aesthetic vocabulary</span>
-      </div>
-      <div class="pillar-card">
-        <span class="icon">🏠</span>
-        <span class="name">Home</span>
-        <span class="desc">Interior styling based on your saved boards</span>
-      </div>
-      <div class="pillar-card">
-        <span class="icon">🕯</span>
-        <span class="name">Scent</span>
-        <span class="desc">Fragrance & beauty matched to your palette</span>
-      </div>
-      <div class="pillar-card">
-        <span class="icon">🍽</span>
-        <span class="name">Food</span>
-        <span class="desc">Aesthetically-aligned recipes & dining discovery</span>
-      </div>
-      <div class="pillar-card">
-        <span class="icon">✨</span>
-        <span class="name">Routines</span>
-        <span class="desc">Morning, evening & weekly systems built for you</span>
-      </div>
+    <div class="mascot-setup">
+      <div id="mascot-setup"></div>
     </div>
 
-    <h2 style="margin-top: 36px;">The Plans</h2>
-    <div class="plans-grid">
-      <div class="plan-card">
-        <div class="plan-name">Free</div>
-        <ul class="plan-features">
-          <li>1-pillar preview drop</li>
-          <li>Onboarding aesthetic quiz</li>
-          <li>Pinterest board connection</li>
-          <li>Basic Aesthetic Profile</li>
-        </ul>
+    <div class="steps-indicator">
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+
+    <!-- Step 0: Name + Gender + Age -->
+    <div class="setup-step active" id="step-0">
+      <div class="step-title">Hi there! Let's meet ♡</div>
+      <div class="step-sub">Tell me a little about yourself</div>
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" id="inp-name" placeholder="e.g. Mia" maxlength="30"/>
       </div>
-      <div class="plan-card featured">
-        <div class="plan-name">Core ★</div>
-        <ul class="plan-features">
-          <li>All 5 lifestyle pillars</li>
-          <li>Weekly personalized drops</li>
-          <li>Full AI Aesthetic Profile</li>
-          <li>Shoppable links & recommendations</li>
-          <li>Continuous profile learning</li>
-        </ul>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="inp-age" placeholder="e.g. 24" min="10" max="120"/>
       </div>
-      <div class="plan-card">
-        <div class="plan-name">Premium</div>
-        <ul class="plan-features">
-          <li>Everything in Core</li>
-          <li>Monthly 1:1 stylist session</li>
-          <li>Priority weekly drops</li>
-          <li>Exclusive community access</li>
-          <li>High-LTV personalization depth</li>
-        </ul>
+      <div class="form-group">
+        <label>Gender (for calorie calc)</label>
+        <div class="gender-row">
+          <button class="gender-btn" id="gender-female">♀ Female</button>
+          <button class="gender-btn" id="gender-male">♂ Male</button>
+        </div>
       </div>
+      <button class="btn-primary" id="btn-step-1">Continue →</button>
+    </div>
+
+    <!-- Step 1: Height + Weight + Goal weight -->
+    <div class="setup-step" id="step-1">
+      <div class="step-title">Your body ✨</div>
+      <div class="step-sub">All in metric — don't worry, I'll do the math!</div>
+      <div class="form-group">
+        <label>Height (cm)</label>
+        <input type="number" id="inp-height" placeholder="e.g. 165" min="100" max="250"/>
+      </div>
+      <div class="form-group">
+        <label>Current weight (kg)</label>
+        <input type="number" id="inp-weight" placeholder="e.g. 65" min="30" max="300" step="0.1"/>
+      </div>
+      <div class="form-group">
+        <label>Goal weight (kg)</label>
+        <input type="number" id="inp-goal-weight" placeholder="e.g. 58" min="30" max="300" step="0.1"/>
+      </div>
+      <button class="btn-primary" id="btn-step-2">Continue →</button>
+      <button class="btn-ghost" id="btn-back-2">← Back</button>
+    </div>
+
+    <!-- Step 2: Activity level -->
+    <div class="setup-step" id="step-2">
+      <div class="step-title">How active are you? 🏃</div>
+      <div class="step-sub">Be honest — this affects your calorie goal!</div>
+      <div class="activity-options">
+        <div class="activity-opt" data-value="sedentary">
+          <span class="act-icon">🛋️</span>
+          <div class="act-info">
+            <div class="act-name">Sedentary</div>
+            <div class="act-desc">Little to no exercise, desk job</div>
+          </div>
+        </div>
+        <div class="activity-opt" data-value="light">
+          <span class="act-icon">🚶</span>
+          <div class="act-info">
+            <div class="act-name">Lightly Active</div>
+            <div class="act-desc">Light exercise 1–3 days/week</div>
+          </div>
+        </div>
+        <div class="activity-opt" data-value="moderate">
+          <span class="act-icon">🚴</span>
+          <div class="act-info">
+            <div class="act-name">Moderately Active</div>
+            <div class="act-desc">Moderate exercise 3–5 days/week</div>
+          </div>
+        </div>
+        <div class="activity-opt" data-value="active">
+          <span class="act-icon">🏋️</span>
+          <div class="act-info">
+            <div class="act-name">Very Active</div>
+            <div class="act-desc">Hard exercise 6–7 days/week</div>
+          </div>
+        </div>
+        <div class="activity-opt" data-value="very">
+          <span class="act-icon">⚡</span>
+          <div class="act-info">
+            <div class="act-name">Extra Active</div>
+            <div class="act-desc">Very hard exercise + physical job</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" id="btn-step-3">Continue →</button>
+      <button class="btn-ghost" id="btn-back-3">← Back</button>
+    </div>
+
+    <!-- Step 3: Goal -->
+    <div class="setup-step" id="step-3">
+      <div class="step-title">What's your goal? 🌟</div>
+      <div class="step-sub">I'll set up your daily calorie target around this</div>
+      <div class="goal-row">
+        <button class="goal-btn" data-value="lose">
+          <span class="g-icon">🌸</span>
+          Lose weight
+        </button>
+        <button class="goal-btn" data-value="maintain">
+          <span class="g-icon">⚖️</span>
+          Maintain
+        </button>
+        <button class="goal-btn" data-value="gain">
+          <span class="g-icon">💪</span>
+          Gain muscle
+        </button>
+      </div>
+      <button class="btn-primary" id="btn-finish">Let's go! ✨</button>
+      <button class="btn-ghost" id="btn-back-4">← Back</button>
     </div>
   </div>
 </div>
 
-<!-- INTRO -->
-<div class="intro">
-  <p>SŌMA hasn't launched yet — and <strong>your opinion shapes what it becomes.</strong> This short survey takes about 3 minutes and helps us understand if SŌMA is right for you.</p>
+<!-- ══ DASHBOARD ══════════════════════════════════════ -->
+<div id="view-dash" class="view">
+  <div id="view-dash-inner" style="padding:1.5rem 1rem 6rem;max-width:540px;margin:0 auto;width:100%">
+
+    <div class="dash-header">
+      <div class="dash-logo">nomi ♡</div>
+      <div class="dash-date" id="dash-date"></div>
+    </div>
+
+    <!-- Mascot card -->
+    <div class="mascot-card">
+      <div class="mascot-wrap" id="dash-mascot"></div>
+      <div>
+        <div class="mascot-speech" id="dash-mascot-msg">Hello! Ready to track today?</div>
+        <div class="mascot-name">Nomi, your nutrition buddy ♡</div>
+      </div>
+    </div>
+
+    <!-- 7-day strip -->
+    <div class="history-row" id="history-strip"></div>
+
+    <!-- Calorie ring card -->
+    <div class="calorie-card">
+      <div class="ring-wrap">
+        <svg class="ring-svg" width="100" height="100" viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="44"/>
+          <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="44"
+            stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-kcal" id="ring-kcal">0</div>
+          <div class="ring-label">eaten</div>
+        </div>
+      </div>
+      <div class="calorie-stats">
+        <div class="stat-row">
+          <div class="stat-item goal">
+            <div class="stat-val" id="stat-goal">—</div>
+            <div class="stat-lbl">Goal</div>
+          </div>
+          <div class="stat-item eaten">
+            <div class="stat-val" id="stat-eaten">0</div>
+            <div class="stat-lbl">Eaten</div>
+          </div>
+          <div class="stat-item remain">
+            <div class="stat-val" id="stat-remain">—</div>
+            <div class="stat-lbl">Left</div>
+          </div>
+        </div>
+        <button class="btn-add-meal" id="btn-open-add">＋ Add Food</button>
+      </div>
+    </div>
+
+    <!-- Macros -->
+    <div class="macro-card">
+      <div class="macro-title">Macros</div>
+      <div class="macro-bar-row">
+        <div class="macro-bar-header">
+          <span>🥩 Protein</span>
+          <span><span id="macro-protein-val">0g</span> / <span id="macro-protein-goal">—</span></span>
+        </div>
+        <div class="macro-bar-track"><div class="macro-bar-fill bar-protein" id="macro-protein-fill" style="width:0%"></div></div>
+      </div>
+      <div class="macro-bar-row">
+        <div class="macro-bar-header">
+          <span>🌾 Carbs</span>
+          <span><span id="macro-carbs-val">0g</span> / <span id="macro-carbs-goal">—</span></span>
+        </div>
+        <div class="macro-bar-track"><div class="macro-bar-fill bar-carbs" id="macro-carbs-fill" style="width:0%"></div></div>
+      </div>
+      <div class="macro-bar-row" style="margin-bottom:0">
+        <div class="macro-bar-header">
+          <span>🧈 Fat</span>
+          <span><span id="macro-fat-val">0g</span> / <span id="macro-fat-goal">—</span></span>
+        </div>
+        <div class="macro-bar-track"><div class="macro-bar-fill bar-fat" id="macro-fat-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Today's log -->
+    <div class="section-header">
+      <div class="section-title">Today's Food 🍽️</div>
+      <button class="btn-add-meal" id="btn-open-add-2">＋ Add</button>
+    </div>
+    <div class="meal-log-list" id="today-log"></div>
+
+  </div>
 </div>
 
-<form id="survey-form" action="https://formspree.io/f/mojnnjog" method="POST" onsubmit="handleSubmit(event)">
-  <div style="max-width:640px; margin: 36px auto 0; padding: 0 24px;">
-    <div class="note-box">
-      📋 &nbsp;This is a pre-launch interest survey. No purchase required. Your responses are anonymous and used for research purposes only.
+<!-- ══ LOG / ADD VIEW ═════════════════════════════════ -->
+<div id="view-log" class="view">
+  <div>
+    <div class="view-title">Add Food 🔍</div>
+
+    <div class="quick-add-panel">
+      <div class="quick-add-title">Meal type</div>
+      <div class="meal-type-tabs">
+        <button class="meal-tab active" data-type="breakfast">🌅 Breakfast</button>
+        <button class="meal-tab" data-type="lunch">☀️ Lunch</button>
+        <button class="meal-tab" data-type="dinner">🌙 Dinner</button>
+        <button class="meal-tab" data-type="snack">🍪 Snack</button>
+      </div>
+
+      <div class="add-food-form">
+        <div class="form-group" style="margin:0">
+          <label>Search food</label>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="food-search-input" id="log-food-search" placeholder="e.g. chicken breast, banana…"/>
+            <div class="food-dropdown" id="log-food-dropdown"></div>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:.75rem">
+          <div class="form-group" style="margin:0">
+            <label>Grams</label>
+            <input type="number" id="log-grams" value="100" min="1" max="2000"/>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label>Preview</label>
+            <div id="log-preview" style="padding:.75rem 1rem;background:var(--cream);border-radius:14px;font-size:.85rem;color:var(--muted);font-weight:600;min-height:48px;display:flex;align-items:center">—</div>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-log-from-logview" style="margin-top:.5rem">Log it ♡</button>
+      </div>
     </div>
-  </div>
 
-  <!-- Q1 Age -->
-  <div class="question-block">
-    <div class="section-label">About You</div>
-    <label class="q-label">1. How old are you?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="age" value="under18" required> Under 18</label>
-      <label class="option"><input type="radio" name="age" value="18-24"> 18–24</label>
-      <label class="option"><input type="radio" name="age" value="25-34"> 25–34</label>
-      <label class="option"><input type="radio" name="age" value="35-44"> 35–44</label>
-      <label class="option"><input type="radio" name="age" value="45+"> 45+</label>
+    <!-- Custom entry -->
+    <div class="quick-add-panel">
+      <div class="quick-add-title">Manual entry</div>
+      <div class="add-food-form">
+        <div class="form-group" style="margin:0">
+          <label>Food name</label>
+          <input type="text" id="lv-custom-name" placeholder="e.g. Grandma's pasta"/>
+        </div>
+        <div class="form-row" style="margin-top:.6rem">
+          <div class="form-group" style="margin:0"><label>Calories</label><input type="number" id="lv-custom-kcal" placeholder="300"/></div>
+          <div class="form-group" style="margin:0"><label>Grams (opt)</label><input type="number" id="lv-custom-grams" placeholder="—"/></div>
+        </div>
+        <div class="form-row-3" style="margin-top:.6rem">
+          <div class="form-group" style="margin:0"><label>Protein g</label><input type="number" id="lv-custom-protein" placeholder="0"/></div>
+          <div class="form-group" style="margin:0"><label>Carbs g</label><input type="number" id="lv-custom-carbs" placeholder="0"/></div>
+          <div class="form-group" style="margin:0"><label>Fat g</label><input type="number" id="lv-custom-fat" placeholder="0"/></div>
+        </div>
+        <button class="btn-primary" id="btn-manual-log" style="margin-top:.5rem">Log it ♡</button>
+      </div>
     </div>
+
   </div>
-
-  <!-- Q2 Gender -->
-  <div class="question-block">
-    <label class="q-label">2. What is your gender?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="gender" value="woman" required> Woman</label>
-      <label class="option"><input type="radio" name="gender" value="man"> Man</label>
-      <label class="option"><input type="radio" name="gender" value="nonbinary"> Non-binary</label>
-      <label class="option"><input type="radio" name="gender" value="self_describe"> Prefer to self-describe</label>
-      <label class="option"><input type="radio" name="gender" value="no_say"> Prefer not to say</label>
-    </div>
-  </div>
-
-  <!-- Q3 Style relationship -->
-  <div class="question-block">
-    <label class="q-label">3. How would you describe your relationship with aesthetics and personal style?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="style_rel" value="very" required> Very intentional — I curate everything carefully</label>
-      <label class="option"><input type="radio" name="style_rel" value="somewhat"> Somewhat — I care but don't overthink it</label>
-      <label class="option"><input type="radio" name="style_rel" value="exploring"> I'm still figuring out my style</label>
-      <label class="option"><input type="radio" name="style_rel" value="not_much"> Not a big focus for me</label>
-    </div>
-  </div>
-
-  <hr class="sep"/>
-
-  <!-- Q4 Pinterest -->
-  <div class="question-block">
-    <div class="section-label">Your Habits</div>
-    <label class="q-label">4. How often do you use Pinterest?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="pinterest_use" value="daily" required> Daily</label>
-      <label class="option"><input type="radio" name="pinterest_use" value="few_week"> A few times a week</label>
-      <label class="option"><input type="radio" name="pinterest_use" value="few_month"> A few times a month</label>
-      <label class="option"><input type="radio" name="pinterest_use" value="rarely"> Rarely or never</label>
-    </div>
-  </div>
-
-  <!-- Q5 Current tools -->
-  <div class="question-block">
-    <label class="q-label">5. Do you currently use any apps or tools to manage your personal aesthetic or style inspiration?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="current_tools" value="yes_pinterest" required> Yes — Pinterest</label>
-      <label class="option"><input type="radio" name="current_tools" value="yes_instagram"> Yes — Instagram saves</label>
-      <label class="option"><input type="radio" name="current_tools" value="yes_other"> Yes — another app</label>
-      <label class="option"><input type="radio" name="current_tools" value="no"> No — I don't use anything specific</label>
-    </div>
-  </div>
-
-  <!-- Q6 Fragmentation -->
-  <div class="question-block">
-    <label class="q-label">6. Do you feel your personal aesthetic inspiration is scattered across too many places?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="fragmentation" value="yes_def" required> Yes, definitely — it's overwhelming</label>
-      <label class="option"><input type="radio" name="fragmentation" value="yes_somewhat"> Somewhat — I manage but it's messy</label>
-      <label class="option"><input type="radio" name="fragmentation" value="no"> Not really — I have a system</label>
-    </div>
-  </div>
-
-  <hr class="sep"/>
-
-  <!-- Q7 Interest scale -->
-  <div class="question-block">
-    <div class="section-label">Concept Validation</div>
-    <label class="q-label">7. After reading about SŌMA above, how interested are you in this concept?<span class="req">*</span></label>
-    <div class="scale-row" id="interest-scale">
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 1, this)">1</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 2, this)">2</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 3, this)">3</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 4, this)">4</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 5, this)">5</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 6, this)">6</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 7, this)">7</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 8, this)">8</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 9, this)">9</button>
-      <button type="button" class="scale-btn" onclick="selectScale('interest', 10, this)">10</button>
-    </div>
-    <div class="scale-labels"><span>Not at all interested</span><span>Extremely interested</span></div>
-    <input type="hidden" id="interest-val" name="interest" required/>
-  </div>
-
-  <!-- Q8 Features -->
-  <div class="question-block">
-    <label class="q-label">8. Which SŌMA pillars excite you the most? <em style="color:var(--muted); font-size:0.85rem;">(Select all that apply)</em><span class="req">*</span></label>
-    <div class="grid-options">
-      <label class="option"><input type="checkbox" name="features" value="style"> 👗 Style</label>
-      <label class="option"><input type="checkbox" name="features" value="home"> 🏠 Home</label>
-      <label class="option"><input type="checkbox" name="features" value="scent"> 🕯 Scent</label>
-      <label class="option"><input type="checkbox" name="features" value="food"> 🍽 Food</label>
-      <label class="option"><input type="checkbox" name="features" value="routines"> ✨ Routines</label>
-      <label class="option"><input type="checkbox" name="features" value="all"> All of them equally</label>
-    </div>
-  </div>
-
-  <!-- Q9 Which plan -->
-  <div class="question-block">
-    <label class="q-label">9. Based on the plan descriptions above, which tier would you be most likely to use?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="plan" value="free" required> Free — I'd start with the preview</label>
-      <label class="option"><input type="radio" name="plan" value="core"> Core — all 5 pillars weekly</label>
-      <label class="option"><input type="radio" name="plan" value="premium"> Premium — Core + stylist sessions + community</label>
-      <label class="option"><input type="radio" name="plan" value="unsure"> Not sure yet</label>
-    </div>
-  </div>
-
-  <!-- Q10 Download intent -->
-  <div class="question-block">
-    <label class="q-label">10. Would you download SŌMA if it were available today?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="download" value="def_yes" required> Definitely yes</label>
-      <label class="option"><input type="radio" name="download" value="prob_yes"> Probably yes</label>
-      <label class="option"><input type="radio" name="download" value="not_sure"> Not sure</label>
-      <label class="option"><input type="radio" name="download" value="prob_no"> Probably not</label>
-    </div>
-  </div>
-
-  <!-- Q11 Willingness to pay -->
-  <div class="question-block">
-    <label class="q-label">11. What would you be willing to pay per month for SŌMA's Core tier (all 5 pillars)?<span class="req">*</span></label>
-    <div class="options">
-      <label class="option"><input type="radio" name="price" value="free" required> Nothing — I'd only use a free version</label>
-      <label class="option"><input type="radio" name="price" value="under5"> Under $5/month</label>
-      <label class="option"><input type="radio" name="price" value="5-10"> $5–$10/month</label>
-      <label class="option"><input type="radio" name="price" value="10-15"> $10–$15/month</label>
-      <label class="option"><input type="radio" name="price" value="15+"> $15+/month</label>
-    </div>
-  </div>
-
-  <hr class="sep"/>
-
-  <!-- Q12 Open feedback -->
-  <div class="question-block">
-    <div class="section-label">Open Feedback</div>
-    <label class="q-label">12. What's the biggest challenge you face when trying to define or evolve your personal aesthetic?</label>
-    <textarea name="challenge" placeholder="e.g. I have too many saved images but no clear direction…"></textarea>
-  </div>
-
-  <!-- Q12 Suggestions -->
-  <div class="question-block">
-    <label class="q-label">13. Is there anything you'd want SŌMA to do that we haven't mentioned?</label>
-    <textarea name="suggestions" placeholder="Any features, integrations, or ideas are welcome…"></textarea>
-  </div>
-
-  <!-- Q13 Email -->
-  <div class="question-block">
-    <label class="q-label">14. Want to be the first to know when SŌMA launches? Drop your email. <em style="color:var(--muted); font-size:0.85rem;">(Optional)</em></label>
-    <input type="email" name="email" placeholder="your@email.com"/>
-  </div>
-
-  <div class="submit-wrap">
-    <button type="submit">Submit</button>
-    <p style="margin-top:16px; font-size:0.78rem; color:var(--muted);">Your responses are anonymous and used for research purposes only.</p>
-  </div>
-</form>
-
-<div id="thank-you">
-  <h2>Thank you.</h2>
-  <p>Your response has been recorded. We'll be in touch when SŌMA launches.</p>
-  <p style="margin-top:12px; color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size:1.2rem; font-style:italic;">— The SŌMA Team</p>
 </div>
 
+<!-- ══ MEALS BUILDER ══════════════════════════════════ -->
+<div id="view-meals" class="view">
+  <div style="padding:1.5rem 1rem 6rem;max-width:540px;margin:0 auto;width:100%">
+    <div class="view-title">My Meals 🍱</div>
+
+    <!-- Build new meal -->
+    <div class="create-meal-card">
+      <div class="create-meal-title">Create a Custom Meal ✨</div>
+
+      <div class="form-row" style="margin-bottom:.75rem">
+        <div class="form-group" style="margin:0">
+          <label>Meal name</label>
+          <input type="text" id="meal-name" placeholder="e.g. My Power Bowl"/>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Emoji</label>
+          <input type="text" id="meal-emoji" value="🍱" maxlength="2" style="text-align:center;font-size:1.4rem"/>
+        </div>
+      </div>
+
+      <label>Add ingredients</label>
+      <div class="search-wrap" style="margin-bottom:.6rem">
+        <span class="search-icon">🔍</span>
+        <input class="food-search-input" id="mb-search" placeholder="Search ingredient…"/>
+        <div class="food-dropdown" id="mb-dropdown"></div>
+      </div>
+      <div class="form-row" style="margin-bottom:.75rem">
+        <div class="form-group" style="margin:0">
+          <label>Grams</label>
+          <input type="number" id="mb-grams" value="100" min="1"/>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Preview</label>
+          <div id="mb-preview" style="padding:.75rem 1rem;background:var(--cream);border-radius:14px;font-size:.8rem;color:var(--muted);font-weight:600;min-height:48px;display:flex;align-items:center">—</div>
+        </div>
+      </div>
+      <button class="btn-ghost" id="btn-add-ingredient" style="margin-top:0">+ Add to meal</button>
+
+      <div class="ingredient-list" id="ingredient-list"></div>
+      <div class="meal-total-bar" id="meal-total">
+        <span>Total</span><span class="meal-total-kcal">0 kcal</span>
+      </div>
+      <button class="btn-primary" id="btn-save-meal">Save Meal ♡</button>
+    </div>
+
+    <!-- Saved meals -->
+    <div class="section-header">
+      <div class="section-title">Saved Meals 📋</div>
+    </div>
+    <div class="saved-meals-list" id="saved-meals-list"></div>
+  </div>
+</div>
+
+<!-- ══ PROFILE ════════════════════════════════════════ -->
+<div id="view-profile" class="view">
+  <div style="padding:1.5rem 1rem 6rem;max-width:540px;margin:0 auto;width:100%">
+    <div class="view-title">My Profile 🌟</div>
+
+    <div class="profile-hero">
+      <div id="profile-mascot"></div>
+      <div class="profile-name" id="profile-name"></div>
+    </div>
+
+    <div class="profile-stats-grid">
+      <div class="profile-stat-card">
+        <div class="profile-stat-val" id="profile-goal-kcal">—</div>
+        <div class="profile-stat-lbl">Daily Calorie Goal</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="profile-stat-val" id="profile-tdee">—</div>
+        <div class="profile-stat-lbl">TDEE (Maintenance)</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="profile-stat-val" id="profile-bmi">—</div>
+        <div class="profile-stat-lbl">BMI</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="profile-stat-val" id="profile-goal-wt">—</div>
+        <div class="profile-stat-lbl">Goal Weight</div>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-title">My Details</div>
+      <div id="profile-settings-rows"></div>
+    </div>
+
+    <button class="btn-danger" id="btn-reset">Reset & Start Over</button>
+  </div>
+</div>
+
+<!-- ══ BOTTOM NAV ══════════════════════════════════════ -->
+<nav class="bottom-nav" id="bottom-nav" style="display:none">
+  <button class="nav-item active" data-view="dash">
+    <span class="nav-icon">🏠</span>Today
+  </button>
+  <button class="nav-item" data-view="log">
+    <span class="nav-icon">＋</span>Add
+  </button>
+  <button class="nav-item" data-view="meals">
+    <span class="nav-icon">🍱</span>Meals
+  </button>
+  <button class="nav-item" data-view="profile">
+    <span class="nav-icon">✨</span>Profile
+  </button>
+</nav>
+
+<!-- ══ ADD FOOD MODAL ═════════════════════════════════ -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Log Food ♡</div>
+
+    <div class="meal-type-tabs" style="margin-bottom:1rem">
+      <button class="modal-meal-tab meal-tab active" data-type="breakfast">🌅 Breakfast</button>
+      <button class="modal-meal-tab meal-tab" data-type="lunch">☀️ Lunch</button>
+      <button class="modal-meal-tab meal-tab" data-type="dinner">🌙 Dinner</button>
+      <button class="modal-meal-tab meal-tab" data-type="snack">🍪 Snack</button>
+    </div>
+
+    <div class="form-group">
+      <label>Search food or saved meal</label>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="food-search-input" id="modal-food-search" placeholder="e.g. chicken breast, banana…"/>
+        <div class="food-dropdown" id="modal-food-dropdown"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Grams / serving size</label>
+      <input type="number" id="modal-grams" value="100" min="1" max="3000"/>
+    </div>
+
+    <div id="add-preview" style="padding:.75rem 1rem;background:var(--cream);border-radius:14px;font-size:.9rem;color:var(--muted);font-weight:600;margin-bottom:1rem;">Select a food above to see calories</div>
+
+    <button class="btn-primary" id="btn-log-entry" style="margin-top:0">Log it ♡</button>
+
+    <!-- Custom entry -->
+    <button class="btn-ghost" id="btn-custom-entry" style="margin-top:.5rem">✏️ Enter manually instead</button>
+    <div id="custom-entry-section" style="display:none;margin-top:1rem">
+      <div class="form-group">
+        <label>Food name</label>
+        <input type="text" id="custom-name" placeholder="e.g. Grandma's lasagna"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="margin:0"><label>Calories</label><input type="number" id="custom-kcal" placeholder="400"/></div>
+        <div class="form-group" style="margin:0"><label>Grams (opt)</label><input type="number" id="custom-grams" placeholder="—"/></div>
+      </div>
+      <div class="form-row-3" style="margin-top:.6rem">
+        <div class="form-group" style="margin:0"><label>Protein g</label><input type="number" id="custom-protein" placeholder="0"/></div>
+        <div class="form-group" style="margin:0"><label>Carbs g</label><input type="number" id="custom-carbs" placeholder="0"/></div>
+        <div class="form-group" style="margin:0"><label>Fat g</label><input type="number" id="custom-fat" placeholder="0"/></div>
+      </div>
+      <button class="btn-primary" id="btn-add-custom" style="margin-top:.75rem">Log manually ♡</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="app.js"></script>
+
+<!-- Log view wiring (inline since it mirrors modal logic) -->
 <script>
-  function selectScale(name, value, btn) {
-    document.getElementById(name + '-val').value = value;
-    btn.parentElement.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
+(function(){
+  let lvFood = null;
+  let lvMealType = 'breakfast';
 
-  document.querySelectorAll('.option input[type="radio"], .option input[type="checkbox"]').forEach(input => {
-    input.addEventListener('change', () => {
-      if (input.type === 'radio') {
-        document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => r.closest('.option').classList.remove('selected'));
-      }
-      if (input.checked) input.closest('.option').classList.add('selected');
-      else input.closest('.option').classList.remove('selected');
+  document.querySelectorAll('#view-log .meal-tab').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('#view-log .meal-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      lvMealType = el.dataset.type;
     });
   });
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  const si = document.getElementById('log-food-search');
+  const dd = document.getElementById('log-food-dropdown');
+  const gr = document.getElementById('log-grams');
+  const pv = document.getElementById('log-preview');
 
-    // Validate interest scale
-    if (!document.getElementById('interest-val').value) {
-      alert('Please select an interest level (Q7) before submitting.');
-      return;
-    }
+  si.addEventListener('input', () => {
+    const q = si.value.toLowerCase();
+    if (!q || q.length < 2) { dd.classList.remove('open'); return; }
+    const matches = FOODS.filter(f => f.name.toLowerCase().includes(q)).slice(0, 8);
+    const meals   = state.customMeals.filter(m => m.name.toLowerCase().includes(q)).slice(0, 4);
+    if (!matches.length && !meals.length) { dd.classList.remove('open'); return; }
+    dd.innerHTML = [
+      ...matches.map((f, _i) => {
+        const idx = FOODS.indexOf(f);
+        return `<div class="food-option" onclick="lvSelectFood(${idx})"><span>${f.emoji} ${f.name}</span><span class="food-option-kcal">${f.kcalPer100}/100g</span></div>`;
+      }),
+      ...meals.map(m => `<div class="food-option" onclick="lvSelectMeal('${m.id}')"><span>${m.emoji||'🍱'} ${m.name}</span><span class="food-option-kcal">${m.kcal} kcal</span></div>`),
+    ].join('');
+    dd.classList.add('open');
+  });
 
-    const form = document.getElementById('survey-form');
-    const btn = form.querySelector('button[type="submit"]');
-    btn.textContent = 'Submitting…';
-    btn.disabled = true;
+  gr.addEventListener('input', updatePv);
 
-    const data = new FormData(form);
-
-    // Collect checkboxes as comma-separated string
-    const checked = [...form.querySelectorAll('input[name="features"]:checked')].map(i => i.value);
-    data.delete('features');
-    data.append('features', checked.join(', '));
-
-    try {
-      const res = await fetch('https://formspree.io/f/mojnnjog', {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (res.ok) {
-        form.style.display = 'none';
-        document.getElementById('thank-you').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        btn.textContent = 'Submit';
-        btn.disabled = false;
-        alert('Something went wrong. Please try again.');
-      }
-    } catch (err) {
-      btn.textContent = 'Submit';
-      btn.disabled = false;
-      alert('Network error. Please check your connection and try again.');
+  function updatePv() {
+    if (!lvFood) { pv.textContent = '—'; return; }
+    if (lvFood.src === 'meal') {
+      pv.innerHTML = `<strong>${lvFood.ref.kcal} kcal</strong>`;
+    } else {
+      const g = parseFloat(gr.value) || 100;
+      const m = g / 100;
+      pv.innerHTML = `<strong>${Math.round(lvFood.kcalPer100*m)} kcal</strong> · P${Math.round(lvFood.protein*m)}g`;
     }
   }
+
+  window.lvSelectFood = function(idx) {
+    lvFood = { ...FOODS[idx], src: 'db' };
+    si.value = lvFood.emoji + ' ' + lvFood.name;
+    dd.classList.remove('open');
+    updatePv();
+  };
+  window.lvSelectMeal = function(id) {
+    const m = state.customMeals.find(x => x.id === id);
+    if (!m) return;
+    lvFood = { src: 'meal', ref: m };
+    si.value = (m.emoji||'🍱') + ' ' + m.name;
+    dd.classList.remove('open');
+    updatePv();
+  };
+
+  document.getElementById('btn-log-from-logview').addEventListener('click', () => {
+    if (!lvFood) { showToast('Pick a food first ♡', 'error'); return; }
+    const g = parseFloat(gr.value) || 100;
+    let entry;
+    if (lvFood.src === 'meal') {
+      const m = lvFood.ref;
+      entry = { id: uid(), name: m.name, emoji: m.emoji||'🍱', mealType: lvMealType, kcal: m.kcal, protein: m.protein, carbs: m.carbs, fat: m.fat, grams: null };
+    } else {
+      const mult = g / 100;
+      entry = { id: uid(), name: lvFood.name, emoji: lvFood.emoji, mealType: lvMealType,
+        kcal: Math.round(lvFood.kcalPer100 * mult), protein: +(lvFood.protein*mult).toFixed(1),
+        carbs: +(lvFood.carbs*mult).toFixed(1), fat: +(lvFood.fat*mult).toFixed(1), grams: g };
+    }
+    todayLog().push(entry);
+    save();
+    renderDash();
+    showToast(`${entry.emoji} Logged! ♡`, 'success');
+    lvFood = null; si.value = ''; gr.value = '100'; pv.textContent = '—';
+  });
+
+  document.getElementById('btn-manual-log').addEventListener('click', () => {
+    const name  = document.getElementById('lv-custom-name').value.trim();
+    const kcal  = parseFloat(document.getElementById('lv-custom-kcal').value);
+    const grams = parseFloat(document.getElementById('lv-custom-grams').value) || null;
+    const prot  = parseFloat(document.getElementById('lv-custom-protein').value) || 0;
+    const carbs = parseFloat(document.getElementById('lv-custom-carbs').value) || 0;
+    const fat   = parseFloat(document.getElementById('lv-custom-fat').value) || 0;
+    if (!name) { showToast('Enter a food name', 'error'); return; }
+    if (!kcal) { showToast('Enter calories', 'error'); return; }
+    const entry = { id: uid(), name, emoji: '🍴', mealType: lvMealType, kcal, protein: prot, carbs, fat, grams };
+    todayLog().push(entry);
+    save();
+    renderDash();
+    showToast(`${name} logged! ♡`, 'success');
+    ['lv-custom-name','lv-custom-kcal','lv-custom-grams','lv-custom-protein','lv-custom-carbs','lv-custom-fat'].forEach(id => document.getElementById(id).value = '');
+  });
+})();
 </script>
+
 </body>
 </html>
